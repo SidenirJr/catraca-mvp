@@ -1,5 +1,6 @@
 import { authRouter } from './auth.js';
 import { organizerRouter } from './organizer.js';
+import { partnerRouter } from './partner.js';
 import { purchaseRouter } from './purchase.js';
 import { storefrontRouter } from './storefront.js';
 
@@ -10,4 +11,5 @@ export function registerRoutes(app, ctx) {
   app.use(storefrontRouter(ctx));
   app.use(organizerRouter(ctx));
   app.use(purchaseRouter(ctx));
+  app.use('/api/partner', partnerRouter(ctx));
 }
