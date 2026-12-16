@@ -122,10 +122,8 @@ test('F04-A5/C05: consulta de ingresso por qualquer canal, checkedIn e 404', asy
   assert.equal(res.status, 200);
   assert.deepEqual(json(res), { ticketId: b.ticketId, code: b.code, eventId: ev.id, status: 'pending', checkedIn: false });
   // ingresso da vitrine
-  const part = await login(app.baseUrl, SEED.participant.email, SEED.participant.password);
   const user = app.db.prepare('SELECT id FROM users WHERE email = ?').get(SEED.participant.email);
   const store = insertTicket(app.db, { eventId: ev.id, userId: user.id, channel: 'storefront', status: 'confirmed', checkedIn: 1 });
-  void part;
   assert.deepEqual(json(await get(`/tickets/${store.id}`)),
     { ticketId: store.id, code: store.code, eventId: ev.id, status: 'confirmed', checkedIn: true });
   const nope = await get('/tickets/tkt_nope');
