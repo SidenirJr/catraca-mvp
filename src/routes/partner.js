@@ -1,9 +1,9 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
-import { Router } from 'express';
+import express, { Router } from 'express';
 import { availableSeats } from '../lib/seats.js';
 import { toIsoBr } from '../lib/time.js';
 import { listPublishedEvents } from '../services/events.js';
-import { getTicket } from '../services/tickets.js';
+import { getTicket, purchaseTicket } from '../services/tickets.js';
 
 const sha = (s) => createHash('sha256').update(String(s)).digest();
 
@@ -25,10 +25,27 @@ export function partnerRouter({ db, config }) {
     })));
   });
 
+  // express.json só aqui, depois da chave; corpo malformado vira 422 (o erro cai no handler abaixo).
+  const HTTP = { invalid_request: 422, event_not_available: 404, sold_out: 409 };
+  r.post('/events/:eventId/purchases', express.json(), (req, res) => {
+    const { buyerEmail, cardNumber } = req.body ?? {}; // body ausente/não-objeto vira undefined => invalid_request
+    const result = purchaseTicket(db, {
+      eventId: req.params.eventId, buyerEmail, cardNumber, userId: null, channel: 'partner',
+    }, Date.now(), config.gatewayDelayScale);
+    if (!result.ok) return res.status(HTTP[result.error]).json({ error: result.error });
+    const t = result.ticket;
+    res.status(202).json({ ticketId: t.id, code: t.code, status: t.status });
+  });
+
   r.get('/tickets/:ticketId', (req, res) => {
     const t = getTicket(db, req.params.ticketId);
     if (!t) return res.status(404).json({ error: 'ticket_not_found' });
     res.json({ ticketId: t.id, code: t.code, eventId: t.event_id, status: t.status, checkedIn: Boolean(t.checked_in) });
+  });
+
+  r.use((err, req, res, next) => {
+    if (err.type?.startsWith('entity.')) return res.status(422).json({ error: 'invalid_request' });
+    next(err);
   });
 
   r.use((req, res) => res.status(404).json({ error: 'not_found' }));
