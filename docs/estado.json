@@ -26,26 +26,30 @@
     "F04": {
       "nome": "API de parceiros",
       "wave": 3,
-      "status": "planejada",
-      "relatorioMaisRecente": null
+      "status": "concluida",
+      "relatorioMaisRecente": "docs/features/F04-api-parceiros/avaliacoes/2026-12-16-68283dd.md",
+      "pr": "https://github.com/SidenirJr/catraca-mvp/pull/5"
     },
     "F05": {
       "nome": "Check-in",
       "wave": 3,
-      "status": "planejada",
-      "relatorioMaisRecente": null
+      "status": "concluida",
+      "relatorioMaisRecente": "docs/features/F05-checkin/avaliacoes/2026-12-16-68283dd.md",
+      "pr": "https://github.com/SidenirJr/catraca-mvp/pull/3"
     },
     "F06": {
       "nome": "Cancelamento",
       "wave": 3,
-      "status": "planejada",
-      "relatorioMaisRecente": null
+      "status": "concluida",
+      "relatorioMaisRecente": "docs/features/F06-cancelamento/avaliacoes/2026-12-16-68283dd.md",
+      "pr": "https://github.com/SidenirJr/catraca-mvp/pull/4"
     },
     "F07": {
       "nome": "Painel",
       "wave": 4,
-      "status": "planejada",
-      "relatorioMaisRecente": null
+      "status": "implementada",
+      "relatorioMaisRecente": null,
+      "pr": "https://github.com/SidenirJr/catraca-mvp/pull/6"
     }
   }
 }
