@@ -40,14 +40,17 @@ test('signup: cria participante, entra, sai; rejeita duplicado/e-mail/senha', as
   assert.equal(count(), before);
 });
 
-test('requireRole: anônimo→login, outro papel→403, papel certo→200', async () => {
+test('requireRole: anônimo→login, outro papel→403, papel certo→redirect para a lista', async () => {
   const anon = await http(app.baseUrl).get('/organizer');
   assert.equal(anon.status, 302);
   assert.equal(anon.location, '/login?next=%2Forganizer');
   const part = await login(app.baseUrl, SEED.participant.email, SEED.participant.password);
   assert.equal((await http(app.baseUrl, part).get('/organizer')).status, 403);
   const org = await login(app.baseUrl, SEED.orgA.email, SEED.orgA.password);
-  assert.equal((await http(app.baseUrl, org).get('/organizer')).status, 200);
+  const ok = await http(app.baseUrl, org).get('/organizer');
+  assert.equal(ok.status, 302);
+  assert.equal(ok.location, '/organizer/events');
+  assert.equal((await http(app.baseUrl, org).get('/organizer/events')).status, 200);
 });
 
 test('login: next externo é ignorado', async () => {
