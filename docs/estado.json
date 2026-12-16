@@ -47,8 +47,8 @@
     "F07": {
       "nome": "Painel",
       "wave": 4,
-      "status": "implementada",
-      "relatorioMaisRecente": null,
+      "status": "concluida",
+      "relatorioMaisRecente": "docs/features/F07-painel/avaliacoes/2026-12-16-aa4e185.md",
       "pr": "https://github.com/SidenirJr/catraca-mvp/pull/6"
     }
   }

@@ -42,6 +42,18 @@ Participantes novos se cadastram em `/signup`. Organizadores só existem via see
 
 Cada pasta de feature tem `spec.md`, `plano.md`, `contrato.md` e `avaliacoes/` (relatórios).
 
+## PRs da entrega em waves
+| Wave | Feature | PR |
+|---|---|---|
+| 2 (paralela) | F02 Eventos e gestão | [#1](https://github.com/SidenirJr/catraca-mvp/pull/1) |
+| 2 (paralela) | F03 Compra, vagas e gateway | [#2](https://github.com/SidenirJr/catraca-mvp/pull/2) |
+| 3 (paralela) | F05 Check-in | [#3](https://github.com/SidenirJr/catraca-mvp/pull/3) |
+| 3 (paralela) | F06 Cancelamento | [#4](https://github.com/SidenirJr/catraca-mvp/pull/4) |
+| 3 (paralela) | F04 API de parceiros | [#5](https://github.com/SidenirJr/catraca-mvp/pull/5) |
+| 4 | F07 Painel | [#6](https://github.com/SidenirJr/catraca-mvp/pull/6) |
+
+Waves 2 e 3 foram implementadas por agentes simultâneos, cada um na sua worktree/branch; os conflitos de montagem (`src/routes/index.js`, `src/manage/index.js`) foram resolvidos no merge. A F01 (wave 1) foi feita direto na `main`.
+
 ## Decisões
 - **Stack:** Node 24 + Express, HTML renderizado no servidor, SQLite (`node:sqlite`, sem módulo nativo). Um único serviço e um único `docker compose up`; sem dependências além do `express`.
 - **R07 (lotação sob concorrência):** a compra roda numa transação `BEGIN IMMEDIATE` (lock de escrita antes de ler): contar vagas ocupadas e inserir o ingresso são atômicos, inclusive entre conexões/processos distintos. Provado por testes com `worker_threads` (conexões separadas ao mesmo arquivo) e por rajadas HTTP de 30 compras em eventos novos, repetidas.
