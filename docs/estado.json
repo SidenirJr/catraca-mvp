@@ -12,14 +12,16 @@
     "F02": {
       "nome": "Eventos e página de gestão",
       "wave": 2,
-      "status": "planejada",
-      "relatorioMaisRecente": null
+      "status": "concluida",
+      "relatorioMaisRecente": "docs/features/F02-eventos/avaliacoes/2026-12-16-87a90c5.md",
+      "pr": "https://github.com/SidenirJr/catraca-mvp/pull/1"
     },
     "F03": {
       "nome": "Compra, vagas e gateway",
       "wave": 2,
-      "status": "planejada",
-      "relatorioMaisRecente": null
+      "status": "concluida",
+      "relatorioMaisRecente": "docs/features/F03-compra/avaliacoes/2026-12-16-87a90c5.md",
+      "pr": "https://github.com/SidenirJr/catraca-mvp/pull/2"
     },
     "F04": {
       "nome": "API de parceiros",
