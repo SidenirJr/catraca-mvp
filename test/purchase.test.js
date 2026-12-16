@@ -4,7 +4,7 @@ import { insertEvent, insertTicket, http, login, SEED, startTestApp } from './he
 
 let app; let web;
 before(async () => {
-  app = await startTestApp({ gatewayDelayScale: 0.01 }); // 0001 => ~20–45 ms; 0003/0004 => ~300–390 ms
+  app = await startTestApp({ gatewayDelayScale: 0.05 }); // 0001 => ~100–225 ms; 0003/0004 => ~1,5–1,95 s (+ tick de 250 ms)
   web = http(app.baseUrl);
 });
 after(async () => { await app.close(); });
@@ -52,7 +52,7 @@ test('F03-A1/A2/A8/A9 e X-02: compra 0001 => pendente => confirmado; só o dono 
   assert.equal(list[0].status, 'pendente');
   assert.match(list[0].html, /Jazz no Porão/);
   assert.match(list[0].code, /^[A-Z2-9]{8}$/);
-  await sleep(200);
+  await sleep(1000);
   list = rows((await p.get('/my-tickets')).text);
   assert.equal(list[0].status, 'confirmado');
   const row = app.db.prepare('SELECT * FROM tickets WHERE event_id = ?').get(ev.id);
@@ -70,11 +70,11 @@ test('F03-A3/A4: 0002 recusado libera a vaga; 0004 pendente ocupa até responder
   const full = await other.get(`/events/${ev.id}/buy`);
   assert.match(full.text, /Ingressos esgotados/);
   assert.doesNotMatch(full.text, /name="cardNumber"/);
-  await sleep(600);
+  await sleep(2600);
   assert.equal(rows((await p.get('/my-tickets')).text)[0].status, 'recusado');
   assert.doesNotMatch((await other.get(`/events/${ev.id}/buy`)).text, /Ingressos esgotados/);
   await other.post(`/events/${ev.id}/buy`, { cardNumber: '4000000000000002' });
-  await sleep(200);
+  await sleep(1000);
   assert.equal(rows((await other.get('/my-tickets')).text)[0].status, 'recusado');
   assert.equal(app.db.prepare("SELECT COUNT(*) AS n FROM tickets WHERE event_id = ? AND status IN ('pending','confirmed')").get(ev.id).n, 0);
 });
