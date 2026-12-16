@@ -57,3 +57,20 @@ test('login: next externo é ignorado', async () => {
   const r = await http(app.baseUrl).post('/login', { ...SEED.participant, next: '//evil.com' });
   assert.equal(r.location, '/');
 });
+
+test('login/signup: next com barra invertida é ignorado; campo repetido não gera 500', async () => {
+  const r = await http(app.baseUrl).post('/login', { ...SEED.participant, next: '/\\evil.example' });
+  assert.equal(r.location, '/');
+  const res = await fetch(`${app.baseUrl}/signup`, {
+    method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: 'name=a&name=b&email=x@y.com&email=z@y.com&password=segredo1',
+  });
+  assert.equal(res.status, 422);
+});
+
+test('API de parceiros: sem chave e corpo grande de formulário continua 401', async () => {
+  const res = await fetch(`${app.baseUrl}/api/partner/events/evt_x/purchases`, {
+    method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'a='.padEnd(200000, 'x'),
+  });
+  assert.equal(res.status, 401);
+});

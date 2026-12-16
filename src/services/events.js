@@ -18,7 +18,7 @@ function validate(input = {}) {
   const capacity = /^\d+$/.test(capRaw) ? Number(capRaw) : NaN;
   if (!Number.isSafeInteger(capacity) || capacity < 1) errors.capacity = 'A lotação precisa ser um número inteiro maior ou igual a 1.';
   const priceCents = parseBRL(String(input.price ?? ''));
-  if (priceCents === null || priceCents <= 0) errors.price = 'O preço precisa ser maior que zero.';
+  if (priceCents === null || priceCents <= 0 || priceCents > 100_000_000) errors.price = 'O preço precisa ser maior que zero e menor que R$ 1.000.000,00.';
   if (Object.keys(errors).length) return { errors };
   return { values: { name, location, startsAt, capacity, priceCents } };
 }

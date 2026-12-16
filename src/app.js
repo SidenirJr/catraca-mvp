@@ -6,7 +6,9 @@ import { registerRoutes } from './routes/index.js';
 export function createApp(ctx) {
   const app = express();
   app.disable('x-powered-by');
-  app.use(express.urlencoded({ extended: false }));
+  // A API de parceiros (JSON) checa a chave antes de ler qualquer corpo: fora do parser de formulário.
+  const form = express.urlencoded({ extended: false });
+  app.use((req, res, next) => (req.path.startsWith('/api/partner') ? next() : form(req, res, next)));
   app.use(loadUser(ctx.db));
   app.get('/healthz', (req, res) => res.type('text').send('ok'));
   registerRoutes(app, ctx);

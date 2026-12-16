@@ -5,7 +5,7 @@ import { esc, layout, send } from '../lib/views.js';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 // Só caminhos locais: evita open redirect.
-const safeNext = (n) => (typeof n === 'string' && /^\/(?!\/)/.test(n) ? n : null);
+const safeNext = (n) => (typeof n === 'string' && /^\/(?![\/\\])/.test(n) && !n.includes('\\') ? n : null);
 
 function form({ user, title, action, next, error, fields }) {
   const body = `<h1>${title}</h1>${error ? `<p class="error" role="alert">${esc(error)}</p>` : ''}
@@ -30,7 +30,8 @@ export function authRouter({ db }) {
     form({ user: req.user, title: 'Cadastrar', action: '/signup', next: safeNext(req.query.next), fields: signupFields() })));
 
   r.post('/signup', (req, res) => {
-    const { name = '', email = '', password = '' } = req.body;
+    const str = (v) => (typeof v === 'string' ? v : ''); // campo repetido vira array
+    const [name, email, password] = [str(req.body.name), str(req.body.email), str(req.body.password)];
     const next = safeNext(req.body.next);
     const fail = (status, error) => send(res, status,
       form({ user: req.user, title: 'Cadastrar', action: '/signup', next, error, fields: signupFields({ name, email }) }));

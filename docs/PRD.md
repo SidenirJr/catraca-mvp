@@ -10,7 +10,7 @@ Fonte: [`docs/BRIEF.md`](BRIEF.md) (brief da fundadora, regras R01–R13). Este 
 | Endereços | Produto e API de parceiros no mesmo serviço: `$WEB = $API = http://localhost:3000`. |
 | Dinheiro | Inteiro em centavos (`price_cents`). Exibição `R$ 1.234,56` (espaço comum). |
 | Datas | `starts_at` em epoch ms; entrada `datetime-local` interpretada em `-03:00` fixo; API devolve ISO com `-03:00`. |
-| IDs | `evt_xxxxxx`, `tkt_xxxxxx` (base36 aleatório). Código do ingresso: 8 caracteres `A-Z2-9` sem ambíguos, único. |
+| IDs | `evt_xxxxxxxx`, `tkt_xxxxxxxx` (8 hex aleatórios). Código do ingresso: 8 caracteres `A-Z2-9` sem ambíguos, único. |
 | Esquema de dados | Único, definido pela F01 (`users`, `sessions`, `events`, `tickets`). Nenhuma outra feature altera o esquema (evita conflito de migração em waves paralelas). |
 | Gateway | Simulado; resultado e instante de resposta são gravados no ingresso na compra (`gateway_outcome`, `gateway_due_at`); um worker resolve os vencidos com `UPDATE … WHERE status='pending'` (sem efeito sobre cancelado/estornado). `GATEWAY_DELAY_SCALE` (padrão 1) só acelera testes. |
 | R07 | `BEGIN IMMEDIATE` + contagem de ocupadas + `INSERT` na mesma transação; provado com várias conexões concorrentes ao mesmo arquivo (worker_threads) e com rajada HTTP. |
