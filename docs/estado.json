@@ -3,12 +3,47 @@
   "atualizadoEm": "2026-12-16",
   "observacao": "status: planejada | implementada | avaliacao_reprovada | concluida. relatorioMaisRecente aponta para o último relatório (commitado, imutável).",
   "features": {
-    "F01": { "nome": "Fundação, contas e harness", "wave": 1, "status": "implementada", "relatorioMaisRecente": null },
-    "F02": { "nome": "Eventos e página de gestão", "wave": 2, "status": "planejada", "relatorioMaisRecente": null },
-    "F03": { "nome": "Compra, vagas e gateway", "wave": 2, "status": "planejada", "relatorioMaisRecente": null },
-    "F04": { "nome": "API de parceiros", "wave": 3, "status": "planejada", "relatorioMaisRecente": null },
-    "F05": { "nome": "Check-in", "wave": 3, "status": "planejada", "relatorioMaisRecente": null },
-    "F06": { "nome": "Cancelamento", "wave": 3, "status": "planejada", "relatorioMaisRecente": null },
-    "F07": { "nome": "Painel", "wave": 4, "status": "planejada", "relatorioMaisRecente": null }
+    "F01": {
+      "nome": "Fundação, contas e harness",
+      "wave": 1,
+      "status": "concluida",
+      "relatorioMaisRecente": "docs/features/F01-fundacao/avaliacoes/2026-12-16-c6a551b.md"
+    },
+    "F02": {
+      "nome": "Eventos e página de gestão",
+      "wave": 2,
+      "status": "planejada",
+      "relatorioMaisRecente": null
+    },
+    "F03": {
+      "nome": "Compra, vagas e gateway",
+      "wave": 2,
+      "status": "planejada",
+      "relatorioMaisRecente": null
+    },
+    "F04": {
+      "nome": "API de parceiros",
+      "wave": 3,
+      "status": "planejada",
+      "relatorioMaisRecente": null
+    },
+    "F05": {
+      "nome": "Check-in",
+      "wave": 3,
+      "status": "planejada",
+      "relatorioMaisRecente": null
+    },
+    "F06": {
+      "nome": "Cancelamento",
+      "wave": 3,
+      "status": "planejada",
+      "relatorioMaisRecente": null
+    },
+    "F07": {
+      "nome": "Painel",
+      "wave": 4,
+      "status": "planejada",
+      "relatorioMaisRecente": null
+    }
   }
 }

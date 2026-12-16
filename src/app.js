@@ -13,7 +13,7 @@ export function createApp(ctx) {
   app.use((req, res) => notFound(req, res));
   app.use((err, req, res, next) => { // eslint-disable-line no-unused-vars
     console.error(err);
-    res.status(500).type('text').send('Erro interno');
+    res.status(err.status || 500).type('text').send(err.status ? 'Requisição inválida' : 'Erro interno');
   });
   return app;
 }
