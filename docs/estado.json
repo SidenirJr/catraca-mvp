@@ -1,6 +1,6 @@
 {
   "projeto": "catraca",
-  "atualizadoEm": "2026-12-16",
+  "atualizadoEm": "2026-12-17",
   "observacao": "status: planejada | implementada | avaliacao_reprovada | concluida. relatorioMaisRecente aponta para o último relatório (commitado, imutável).",
   "features": {
     "F01": {
@@ -51,5 +51,6 @@
       "relatorioMaisRecente": "docs/features/F07-painel/avaliacoes/2026-12-16-aa4e185.md",
       "pr": "https://github.com/SidenirJr/catraca-mvp/pull/6"
     }
-  }
+  },
+  "fluxoFinal": "docs/avaliacoes-finais/2026-12-17-fluxo-e6a3554.md"
 }
